@@ -6,3 +6,6 @@ using namespace std;
 #include "Observer.h"
 #include "Client.h"
 
+void CLI::addNotification(string notification) {
+    cout << notification << endl;
+}
