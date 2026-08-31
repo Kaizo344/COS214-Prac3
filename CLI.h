@@ -1,4 +1,5 @@
 #include <vector>
+#include <iostream>
 using namespace std;
 
 #ifndef __CLI_h__
@@ -15,11 +16,11 @@ class CLI;
 
 class CLI
 {
-	private: ThemeParkElement _map;
-	private: vector<Observer*> _observers;
-	public: Client* _unnamed_Client_;
-	public: Observer* _unnamed_Observer_;
-	public: ThemeParkElement* _unnamed_ThemeParkElement_;
+	private: 
+		ThemeParkElement _map;
+
+	public:
+		void addNotification(string notification);
 };
 
 #endif
