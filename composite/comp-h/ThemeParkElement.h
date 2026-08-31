@@ -49,7 +49,7 @@ public:
     virtual void incCapacity() = 0;
 
     /** @brief Decrements the capacity. */
-    virtual void decCapacity() = 0;
+    virtual int decCapacity() = 0;
 
     /** @brief Sets/toggles the status of the element. */
     virtual bool setStatus() = 0;

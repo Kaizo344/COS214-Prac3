@@ -13,3 +13,33 @@
  */
 
 #include "../comp-h/ThemeParkElement.h"
+#include "../../Observer.h"
+#include <algorithm>
+#include <vector>
+
+ThemeParkElement::~ThemeParkElement()
+{
+}
+
+void ThemeParkElement::attach(Observer* observer)
+{
+    observers.push_back(observer);
+}
+
+void ThemeParkElement::dettach(Observer* observer)
+{
+    std::vector<Observer*>::iterator it = std::find(observers.begin(), observers.end(), observer);
+
+    if (it != observers.end())
+    {
+        observers.erase(it);
+    }
+}
+
+void ThemeParkElement::notify()
+{
+    for (int i = 0; i < observers.size(); i++)
+    {
+        observers[i]->update("observer Updated",1);
+    }
+}
