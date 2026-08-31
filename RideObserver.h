@@ -1,4 +1,5 @@
 #include <exception>
+#include <string>
 using namespace std;
 
 #ifndef __RideMaintainence_h__
@@ -7,15 +8,13 @@ using namespace std;
 // #include "SecurityObserver.h"
 // #include "State.h"
 
-class SecurityObserver;
-class State;
-class RideMaintainence;
+#include "Observer.h"
 
-class RideMaintainence
+class RideObserver : Observer
 {
-	public: SecurityObserver* _unnamed_SecurityObserver_;
+	public:
 
-	public: void update(State* aS);
+	public: void update(string* aS);
 };
 
 #endif
