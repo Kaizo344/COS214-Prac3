@@ -1,24 +1,26 @@
-#include <exception>
-#include <string>
-using namespace std;
+/**
+ * @file RideObserver.h
+ * @brief Concrete Observer class for ride attractions.
+ *
+ * @author Rynhardt (University of Pretoria)
+ * @date 2026
+ */
 
 #ifndef __RideMaintainence_h__
 #define __RideMaintainence_h__
 
-// #include "SecurityObserver.h"
-// #include "State.h"
-
+#include <exception>
+#include <string>
 #include "Observer.h"
 
 class RideObserver : public Observer
 {
-	public:
+public: 
+    RideObserver(CLI* centre);
 
-	public: 
-		void update(string aS, int i);
-		RideObserver(CLI* centre) {
-			this->centre = centre;
-		}
+    ~RideObserver() override = default;
+
+    void update(std::string aS, int i) override;
 };
 
 #endif

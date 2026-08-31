@@ -11,6 +11,8 @@ ROOT_SOURCES = main.cpp \
                State.cpp \
                ThemeParkObject.cpp
 
+
+
 COMP_SOURCES = composite/comp-cpp/AdultRolercoaster.cpp \
                composite/comp-cpp/DinoZone.cpp \
                composite/comp-cpp/GiftShop.cpp \

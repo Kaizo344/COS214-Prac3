@@ -1,16 +1,22 @@
+/**
+ * @file ResturantObserver.cpp
+ * @brief Implementation file for the ResturantObserver class.
+ *
+ * @author Rynhardt (University of Pretoria)
+ * @date 2026
+ */
+
 #include <exception>
-using namespace std;
-
 #include "ResturantObserver.h"
-#include "State.h"
-#include "Observer.h"
+#include "CLI.h"
 
-void ResturantObserver::update(string aS, int i) {
-	string result;
-	result += "New restaurant notification\n";
-	result += "\t" + aS + "\n";
-	result += ("\t" + string("New capacity is ") + to_string(i) + "\n");
-
-	centre->addNotification(result);
+ResturantObserver::ResturantObserver(CLI* centre) {
+    this->centre = centre;
 }
 
+void ResturantObserver::update(std::string aS, int i) {
+    std::string result = "[ResturantObserver] " + aS + " | Capacity: " + std::to_string(i);
+    if (centre) {
+        centre->addNotification(result);
+    }
+}

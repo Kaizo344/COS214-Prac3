@@ -2,10 +2,6 @@
  * @file Resturant.cpp
  * @brief Implementation file for the Resturant class.
  *
- * @details Part of the Composite design pattern for the Theme Park
- * Management System. Resturant is a Leaf class, representing an
- * individual, non-divisible attraction within a ThemeParkZone.
- *
  * @author Rynhardt (University of Pretoria)
  * @date 2026
  */
@@ -21,28 +17,50 @@ Resturant::Resturant(bool Status, int capacity)
     this->capacity = capacity;
 }
 
-void Resturant::reportStatus()
-{
-    cout << "Restaurant Status: ";
-
-    if (Status)
-        cout << "Open" << endl;
-    else
-        cout << "Closed" << endl;
-
-    cout << "Capacity: " << capacity << endl;
-}
-
 void Resturant::open()
 {
     Status = true;
-    notify();
+    notify("OPEN: Restaurant opened", capacity);
 }
 
 void Resturant::close()
 {
     Status = false;
-    notify();
+    notify("CLOSE: Restaurant closed", capacity);
+}
+
+void Resturant::adultDay()
+{
+    notify("ADULT_DAY: Restaurant operating normally", capacity);
+}
+
+void Resturant::capacityAlert()
+{
+    if (capacity >= 9)
+    {
+        notify("CAPACITY_ALERT: Restaurant capacity high (>= 9)", capacity);
+    }
+}
+
+void Resturant::weatherAlert()
+{
+    Status = true; // Restaurants stay open as shelter
+    notify("WEATHER_ALERT: Restaurant remaining open as shelter", capacity);
+}
+
+void Resturant::evacuate()
+{
+    Status = false;
+    capacity = 0;
+    notify("EVACUATE: Restaurant evacuated - capacity zeroed", 0);
+}
+
+void Resturant::reportStatus()
+{
+    cout << "Restaurant Status: ";
+    if (Status) cout << "Open" << endl;
+    else cout << "Closed" << endl;
+    cout << "Capacity: " << capacity << endl;
 }
 
 int Resturant::getCapacity()
@@ -53,16 +71,20 @@ int Resturant::getCapacity()
 void Resturant::incCapacity()
 {
     capacity++;
+    if (capacity >= 9)
+    {
+        capacityAlert();
+    }
 }
 
 void Resturant::decCapacity()
 {
-    if (capacity > 0)
-        capacity--;
+    if (capacity > 0) capacity--;
 }
 
 bool Resturant::setStatus()
 {
     Status = !Status;
+    notify("STATUS_TOGGLE: Restaurant toggled", capacity);
     return Status;
 }

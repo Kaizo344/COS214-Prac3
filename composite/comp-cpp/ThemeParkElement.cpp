@@ -1,12 +1,9 @@
 /**
  * @file ThemeParkElement.cpp
- * @brief Implementation file for the ThemeParkElement class.
+ * @brief Implementation file for the ThemeParkElement abstract component.
  *
- * @details Part of the Composite design pattern for the Theme Park
- * Management System. ThemeParkElement acts as the abstract Component,
- * declaring the interface implemented by both leaf attractions and
- * composite zones, and providing the shared observer-list mechanics
- * used by the Observer pattern.
+ * @details Implements shared observer registration/notification mechanics and default
+ * implementations for the 6 notice/order operations.
  *
  * @author Rynhardt (University of Pretoria)
  * @date 2026
@@ -17,8 +14,6 @@
 #include <algorithm>
 #include <vector>
 
-// ThemeParkElement::~ThemeParkElement() is defaulted in header
-
 void ThemeParkElement::attach(Observer* observer)
 {
     observers.push_back(observer);
@@ -27,17 +22,43 @@ void ThemeParkElement::attach(Observer* observer)
 void ThemeParkElement::dettach(Observer* observer)
 {
     std::vector<Observer*>::iterator it = std::find(observers.begin(), observers.end(), observer);
-
     if (it != observers.end())
     {
         observers.erase(it);
     }
 }
 
-void ThemeParkElement::notify()
+void ThemeParkElement::notify(std::string msg, int val)
 {
     for (Observer* observer : observers)
     {
-        observer->update("observer Updated", 1);
+        if (observer)
+        {
+            observer->update(msg, val);
+        }
     }
+}
+
+void ThemeParkElement::adultDay()
+{
+    notify("ADULT_DAY: Normal Operation", getCapacity());
+}
+
+void ThemeParkElement::capacityAlert()
+{
+    if (getCapacity() >= 9)
+    {
+        notify("CAPACITY_ALERT: Capacity high (>= 9)", getCapacity());
+    }
+}
+
+void ThemeParkElement::weatherAlert()
+{
+    notify("WEATHER_ALERT: General alert", getCapacity());
+}
+
+void ThemeParkElement::evacuate()
+{
+    close();
+    notify("EVACUATE: Element evacuated - capacity zeroed", 0);
 }

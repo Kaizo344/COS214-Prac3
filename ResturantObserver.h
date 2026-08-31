@@ -1,25 +1,26 @@
-#include <exception>
-using namespace std;
+/**
+ * @file ResturantObserver.h
+ * @brief Concrete Observer class for restaurant amenities.
+ *
+ * @author Rynhardt (University of Pretoria)
+ * @date 2026
+ */
 
 #ifndef __ResturantObserver_h__
 #define __ResturantObserver_h__
 
-// #include "State.h"
+#include <exception>
+#include <string>
 #include "Observer.h"
-
-class State;
-// class Observer;
-class ResturantObserver;
 
 class ResturantObserver: public Observer
 {
+public: 
+    ResturantObserver(CLI* centre);
 
-	public: 
-		void update(string aS, int i);
+    ~ResturantObserver() override = default;
 
-		ResturantObserver(CLI* centre) {
-			this->centre = centre;
-		}
+    void update(std::string aS, int i) override;
 };
 
-#endif
+#endif // __ResturantObserver_h__

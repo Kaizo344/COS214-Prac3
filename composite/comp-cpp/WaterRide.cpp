@@ -2,10 +2,6 @@
  * @file WaterRide.cpp
  * @brief Implementation file for the WaterRide class.
  *
- * @details Part of the Composite design pattern for the Theme Park
- * Management System. WaterRide is a Leaf class, representing an
- * individual, non-divisible attraction within a ThemeParkZone.
- *
  * @author Rynhardt (University of Pretoria)
  * @date 2026
  */
@@ -21,27 +17,50 @@ WaterRide::WaterRide(bool Status, int capacity)
     this->capacity = capacity;
 }
 
-void WaterRide::reportStatus()
-{
-    cout << "Water Ride Status: ";
-
-    if (Status)
-        cout << "Open" << endl;
-    else
-        cout << "Closed" << endl;
-
-    cout << "Capacity: " << capacity << endl;
-}
 void WaterRide::open()
 {
     Status = true;
-    notify();
+    notify("OPEN: Water Ride opened", capacity);
 }
 
 void WaterRide::close()
 {
     Status = false;
-    notify();
+    notify("CLOSE: Water Ride closed", capacity);
+}
+
+void WaterRide::adultDay()
+{
+    notify("ADULT_DAY: Water Ride operating normally", capacity);
+}
+
+void WaterRide::capacityAlert()
+{
+    if (capacity >= 9)
+    {
+        notify("CAPACITY_ALERT: Water Ride capacity high (>= 9)", capacity);
+    }
+}
+
+void WaterRide::weatherAlert()
+{
+    Status = true; // Water rides stay open during weather alert
+    notify("WEATHER_ALERT: Water Ride remaining open during weather alert", capacity);
+}
+
+void WaterRide::evacuate()
+{
+    Status = false;
+    capacity = 0;
+    notify("EVACUATE: Water Ride evacuated - capacity zeroed", 0);
+}
+
+void WaterRide::reportStatus()
+{
+    cout << "Water Ride Status: ";
+    if (Status) cout << "Open" << endl;
+    else cout << "Closed" << endl;
+    cout << "Capacity: " << capacity << endl;
 }
 
 int WaterRide::getCapacity()
@@ -52,16 +71,20 @@ int WaterRide::getCapacity()
 void WaterRide::incCapacity()
 {
     capacity++;
+    if (capacity >= 9)
+    {
+        capacityAlert();
+    }
 }
 
 void WaterRide::decCapacity()
 {
-    if (capacity > 0)
-        capacity--;
+    if (capacity > 0) capacity--;
 }
 
 bool WaterRide::setStatus()
 {
     Status = !Status;
+    notify("STATUS_TOGGLE: Water Ride toggled", capacity);
     return Status;
 }

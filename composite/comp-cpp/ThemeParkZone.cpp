@@ -1,12 +1,9 @@
 /**
  * @file ThemeParkZone.cpp
- * @brief Implementation file for the ThemeParkZone class.
+ * @brief Implementation file for the ThemeParkZone composite class.
  *
- * @details Part of the Composite design pattern for the Theme Park
- * Management System. ThemeParkZone acts as the abstract Composite,
- * managing a collection of ThemeParkElement children (which may
- * themselves be leaves or further zones) and forwarding operations
- * such as open(), close() and reportStatus() to them.
+ * @details Implements container child management and composite traversal for
+ * open(), close(), adultDay(), capacityAlert(), weatherAlert(), evacuate(), and reportStatus().
  *
  * @author Rynhardt (University of Pretoria)
  * @date 2026
@@ -42,31 +39,63 @@ void ThemeParkZone::remove(ThemeParkElement* element)
 void ThemeParkZone::open()
 {
     status = true;
-
     for (ThemeParkElement* child : children)
     {
-        child->open();
+        if (child) child->open();
     }
-
-    notify();
+    notify("OPEN: Zone opened", capacity);
 }
 
 void ThemeParkZone::close()
 {
     status = false;
-
     for (ThemeParkElement* child : children)
     {
-        child->close();
+        if (child) child->close();
     }
+    notify("CLOSE: Zone closed", capacity);
+}
 
-    notify();
+void ThemeParkZone::adultDay()
+{
+    for (ThemeParkElement* child : children)
+    {
+        if (child) child->adultDay();
+    }
+    notify("ADULT_DAY: Zone adult day applied", capacity);
+}
+
+void ThemeParkZone::capacityAlert()
+{
+    for (ThemeParkElement* child : children)
+    {
+        if (child) child->capacityAlert();
+    }
+}
+
+void ThemeParkZone::weatherAlert()
+{
+    for (ThemeParkElement* child : children)
+    {
+        if (child) child->weatherAlert();
+    }
+    notify("WEATHER_ALERT: Zone weather alert broadcasted", capacity);
+}
+
+void ThemeParkZone::evacuate()
+{
+    status = false;
+    capacity = 0;
+    for (ThemeParkElement* child : children)
+    {
+        if (child) child->evacuate();
+    }
+    notify("EVACUATE: Zone evacuated - capacity zeroed", 0);
 }
 
 void ThemeParkZone::reportStatus()
 {
     cout << "Zone status: ";
-
     if (status)
         cout << "Open" << endl;
     else
@@ -76,7 +105,7 @@ void ThemeParkZone::reportStatus()
 
     for (ThemeParkElement* child : children)
     {
-        child->reportStatus();
+        if (child) child->reportStatus();
     }
 }
 

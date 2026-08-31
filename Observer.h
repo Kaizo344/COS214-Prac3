@@ -1,26 +1,32 @@
-#include <exception>
-#include <string>
-using namespace std;
+/**
+ * @file Observer.h
+ * @brief Abstract Observer base class declaration for the Observer design pattern.
+ *
+ * @details Declares the abstract Observer participant in the Gang of Four Observer pattern.
+ * Observers receive event notifications from observed Subject instances (ThemeParkElement).
+ *
+ * @author Rynhardt (University of Pretoria)
+ * @date 2026
+ */
 
 #ifndef __Observer_h__
 #define __Observer_h__
 
-// #include "State.h"
-#include "CLI.h"
+#include <exception>
+#include <string>
 
-class State;
 class CLI;
-class Observer;
-
 class Observer
 {
-	protected: 
-		CLI* centre;
+protected: 
+    CLI* centre;
 
-	public: 
-		virtual void update(string aS, int i) = 0;
-		Observer() {};
-		virtual ~Observer() = default;
+public: 
+    Observer() : centre(nullptr) {}
+
+    virtual ~Observer() = default;
+
+    virtual void update(std::string aS, int i) = 0;
 };
 
-#endif
+#endif // __Observer_h__

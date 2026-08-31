@@ -1,3 +1,15 @@
+/**
+ * @file main.cpp
+ * @brief Entry point and driver program for the EventFlow Event Management System.
+ *
+ * @details Demonstrates construction of the Composite hierarchy (DinoZone, SpaceZone, JungleZone,
+ * attractions), registration of Observers (RideObserver, ResturantObserver, GiftshopObserver), CLI
+ * command execution, and the 6 notice/order types (open, close, adultDay, capacityAlert, weatherAlert, evacuate).
+ *
+ * @author Rynhardt (University of Pretoria)
+ * @date 2026
+ */
+
 #include <iostream>
 #include "CLI.h"
 #include "Client.h"
@@ -21,32 +33,19 @@ using namespace std;
 
 int main() {
     cout << "==================================================" << endl;
-    cout << "   theme park event management system             " << endl;
+    cout << "   Theme Park Event Management System (EventFlow)  " << endl;
     cout << "==================================================" << endl << endl;
 
-    cout << "[1] setting up cli and client..." << endl;
-    CLI cli;
-    Client client;
-    client._unnamed_CLI_ = &cli;
-    (void)client;
-    cout << "cli and client are ready." << endl << endl;
-
-    cout << "[2] setting up notification watchers..." << endl;
-    RideObserver* rideObs = new RideObserver(&cli);
-    ResturantObserver* restObs = new ResturantObserver(&cli);
-    GiftshopObserver* giftObs = new GiftshopObserver(&cli);
-    cout << "watchers created." << endl << endl;
-
-    cout << "[3] building theme park layout..." << endl;
+    cout << "[1] Building theme park layout..." << endl;
     DinoZone* rootZone = new DinoZone();
     SpaceZone* spaceSector = new SpaceZone();
     JungleZone* jungleSector = new JungleZone();
 
-    AdultRolercoaster* rollerCoaster = new AdultRolercoaster(false, 30);
-    KidsRIde* carousel = new KidsRIde(true, 15);
-    WaterRide* logFlume = new WaterRide(false, 25);
-    Resturant* diner = new Resturant(true, 80);
-    GiftShop* giftShop = new GiftShop(true, 40);
+    AdultRolercoaster* rollerCoaster = new AdultRolercoaster(false, 8);
+    KidsRIde* carousel = new KidsRIde(true, 5);
+    WaterRide* logFlume = new WaterRide(true, 10);
+    Resturant* diner = new Resturant(true, 12);
+    GiftShop* giftShop = new GiftShop(true, 6);
 
     spaceSector->add(rollerCoaster);
     spaceSector->add(giftShop);
@@ -58,62 +57,51 @@ int main() {
     rootZone->add(spaceSector);
     rootZone->add(jungleSector);
 
-    cout << "theme park layout built." << endl << endl;
+    cout << "[2] Setting up CLI instances..." << endl;
+    CLI rootCli(rootZone);
+    CLI subCli(spaceSector);
 
-    cout << "[4] connecting watchers to park areas..." << endl;
+    cout << "[3] Registering Observers..." << endl;
+    RideObserver* rideObs = new RideObserver(&rootCli);
+    ResturantObserver* restObs = new ResturantObserver(&rootCli);
+    GiftshopObserver* giftObs = new GiftshopObserver(&rootCli);
+
     rollerCoaster->attach(rideObs);
     carousel->attach(rideObs);
     logFlume->attach(rideObs);
     diner->attach(restObs);
     giftShop->attach(giftObs);
-    
     rootZone->attach(rideObs);
-    cout << "watchers connected to rides, shops, and zones." << endl << endl;
 
-    cout << "[5] checking initial park status:" << endl;
-    cout << "--------------------------------------------------" << endl;
-    rootZone->reportStatus();
-    cout << "--------------------------------------------------" << endl << endl;
-
-    cout << "[6] updating ride and shop capacities..." << endl;
-    cout << "increasing roller coaster capacity..." << endl;
-    rollerCoaster->incCapacity();
-    cout << "new roller coaster capacity: " << rollerCoaster->getCapacity() << endl;
-
-    cout << "decreasing diner capacity..." << endl;
-    diner->decCapacity();
-    cout << "new diner capacity: " << diner->getCapacity() << endl;
-
-    cout << "toggling roller coaster status..." << endl;
-    rollerCoaster->setStatus();
-
-    cout << "toggling diner status..." << endl;
-    diner->setStatus();
+    cout << "[4] Testing CLI open() and close() commands:" << endl;
+    rootCli.open();
+    subCli.close();
+    rootCli.open();
     cout << endl;
 
-    cout << "[7] opening the entire main zone..." << endl;
-    cout << "--------------------------------------------------" << endl;
-    rootZone->open();
-    cout << "--------------------------------------------------" << endl << endl;
-
-    cout << "[8] disconnecting watcher from roller coaster..." << endl;
-    rollerCoaster->dettach(rideObs);
-    cout << "closing roller coaster (no notification should be sent)..." << endl;
-    rollerCoaster->close();
-    cout << "reconnecting watcher to roller coaster..." << endl;
-    rollerCoaster->attach(rideObs);
+    cout << "[5] Testing weatherAlert():" << endl;
+    cout << "(Coaster & Kids Ride close; Water Ride, Restaurant, Gift Shop stay open)" << endl;
+    rootZone->weatherAlert();
+    rootZone->reportStatus();
     cout << endl;
 
-    cout << "[9] moving gift shop from space sector to jungle sector..." << endl;
-    spaceSector->remove(giftShop);
-    jungleSector->add(giftShop);
-    cout << "gift shop successfully moved." << endl;
-    cout << "updated main zone status:" << endl;
-    cout << "--------------------------------------------------" << endl;
+    cout << "[6] Testing adultDay():" << endl;
+    cout << "(Kids Ride closes)" << endl;
+    rootZone->adultDay();
     rootZone->reportStatus();
-    cout << "--------------------------------------------------" << endl << endl;
+    cout << endl;
 
-    cout << "[10] shutting down and cleaning up..." << endl;
+    cout << "[7] Testing capacityAlert() (capacity >= 9):" << endl;
+    rollerCoaster->incCapacity(); // 8 -> 9, triggers alert
+    cout << endl;
+
+    cout << "[8] Testing direct map evacuate():" << endl;
+    cout << "(All capacities set to 0, all elements closed)" << endl;
+    rootZone->evacuate();
+    rootZone->reportStatus();
+    cout << endl;
+
+    cout << "[9] Cleaning up..." << endl;
     delete rollerCoaster;
     delete carousel;
     delete logFlume;
@@ -126,6 +114,6 @@ int main() {
     delete restObs;
     delete giftObs;
 
-    cout << "theme park simulation finished smoothly." << endl;
+    cout << "Simulation completed smoothly." << endl;
     return 0;
 }

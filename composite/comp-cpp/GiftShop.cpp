@@ -2,16 +2,13 @@
  * @file GiftShop.cpp
  * @brief Implementation file for the GiftShop class.
  *
- * @details Part of the Composite design pattern for the Theme Park
- * Management System. GiftShop is a Leaf class, representing an
- * individual, non-divisible attraction within a ThemeParkZone.
- *
  * @author Rynhardt (University of Pretoria)
  * @date 2026
  */
 
 #include "../comp-h/GiftShop.h"
 #include <iostream>
+
 using namespace std;
 
 GiftShop::GiftShop(bool status, int capacity)
@@ -19,43 +16,75 @@ GiftShop::GiftShop(bool status, int capacity)
     this->Status = status;
     this->capacity = capacity;
 }
-void GiftShop::reportStatus()
-{
-    cout << "Gift Shop status: ";
-    if (Status){
-        cout << "Shop is Open" << endl;
-    }else{
-        cout << "Shop is Closed" << endl;
-    }
-    cout << "Capacity: " << capacity << endl;
-}
+
 void GiftShop::open()
 {
     Status = true;
-    notify();
+    notify("OPEN: Gift Shop opened", capacity);
 }
+
 void GiftShop::close()
 {
     Status = false;
-    notify();
+    notify("CLOSE: Gift Shop closed", capacity);
 }
+
+void GiftShop::adultDay()
+{
+    notify("ADULT_DAY: Gift Shop operating normally", capacity);
+}
+
+void GiftShop::capacityAlert()
+{
+    if (capacity >= 9)
+    {
+        notify("CAPACITY_ALERT: Gift Shop capacity high (>= 9)", capacity);
+    }
+}
+
+void GiftShop::weatherAlert()
+{
+    Status = true; // Gift shops stay open
+    notify("WEATHER_ALERT: Gift Shop remaining open", capacity);
+}
+
+void GiftShop::evacuate()
+{
+    Status = false;
+    capacity = 0;
+    notify("EVACUATE: Gift Shop evacuated - capacity zeroed", 0);
+}
+
+void GiftShop::reportStatus()
+{
+    cout << "Gift Shop status: ";
+    if (Status) cout << "Shop is Open" << endl;
+    else cout << "Shop is Closed" << endl;
+    cout << "Capacity: " << capacity << endl;
+}
+
 int GiftShop::getCapacity()
 {
     return capacity;
 }
+
 void GiftShop::incCapacity()
 {
     capacity++;
-}
-void GiftShop::decCapacity()
-{
-    if (capacity > 0){
-        capacity--;
+    if (capacity >= 9)
+    {
+        capacityAlert();
     }
 }
+
+void GiftShop::decCapacity()
+{
+    if (capacity > 0) capacity--;
+}
+
 bool GiftShop::setStatus()
 {
     Status = !Status;
-    notify();
+    notify("STATUS_TOGGLE: Gift Shop toggled", capacity);
     return Status;
 }

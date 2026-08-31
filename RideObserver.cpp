@@ -1,14 +1,22 @@
+/**
+ * @file RideObserver.cpp
+ * @brief Implementation file for the RideObserver class.
+ *
+ * @author Rynhardt (University of Pretoria)
+ * @date 2026
+ */
+
 #include <exception>
-using namespace std;
-
 #include "RideObserver.h"
+#include "CLI.h"
 
-void RideObserver::update(string aS, int i) {
-	string result;
-	result += "New ride notification\n";
-	result += "\t" + aS + "\n";
-	result += ("\t" + string("New capacity is ") + to_string(i) + "\n");
-
-	centre->addNotification(result);
+RideObserver::RideObserver(CLI* centre) {
+    this->centre = centre;
 }
 
+void RideObserver::update(std::string aS, int i) {
+    std::string result = "[RideObserver] " + aS + " | Capacity: " + std::to_string(i);
+    if (centre) {
+        centre->addNotification(result);
+    }
+}

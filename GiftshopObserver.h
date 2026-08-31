@@ -1,24 +1,25 @@
+/**
+ * @file GiftshopObserver.h
+ * @brief Concrete Observer class for gift shop attractions.
+ *
+ * @author Rynhardt (University of Pretoria)
+ * @date 2026
+ */
+
+#ifndef __GiftshopObserver_h__
+#define __GiftshopObserver_h__
+
 #include <exception>
 #include <string>
-using namespace std;
-
-#ifndef __SecurityObserver_h__
-#define __SecurityObserver_h__
-
-// #include "RideMaintainence.h"
-// #include "State.h"
 #include "Observer.h"
-
 class GiftshopObserver: public Observer
 {
-	public:
+public: 
+    GiftshopObserver(CLI* centre);
 
-	public: 
-		void update(string aS, int i);
+    ~GiftshopObserver() override = default;
 
-		GiftshopObserver(CLI* centre) {
-			this->centre = centre;
-		}
+    void update(std::string aS, int i) override;
 };
 
 #endif

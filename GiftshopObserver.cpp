@@ -1,15 +1,22 @@
+/**
+ * @file GiftshopObserver.cpp
+ * @brief Implementation file for the GiftshopObserver class.
+ *
+ * @author Rynhardt (University of Pretoria)
+ * @date 2026
+ */
+
 #include <exception>
-#include <string>
-using namespace std;
-
 #include "GiftshopObserver.h"
+#include "CLI.h"
 
-void GiftshopObserver::update(string aS, int i) {
-	string result;
-	result += "New giftshop notification\n";
-	result += "\t" + aS + "\n";
-	result += ("\t" + string("New capacity is ") + to_string(i) + "\n");
-
-	centre->addNotification(result);
+GiftshopObserver::GiftshopObserver(CLI* centre) {
+    this->centre = centre;
 }
 
+void GiftshopObserver::update(std::string aS, int i) {
+    std::string result = "[GiftshopObserver] " + aS + " | Capacity: " + std::to_string(i);
+    if (centre) {
+        centre->addNotification(result);
+    }
+}
