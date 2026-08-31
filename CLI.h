@@ -5,7 +5,7 @@ using namespace std;
 #ifndef __CLI_h__
 #define __CLI_h__
 
-#include "ThemeParkElement.h"
+#include "composite/comp-h/ThemeParkElement.h"
 // #include "Observer.h"
 // #include "Client.h"
 
@@ -17,7 +17,7 @@ class CLI;
 class CLI
 {
 	private: 
-		ThemeParkElement _map;
+		ThemeParkElement* _map;
 
 	public:
 		void addNotification(string notification);

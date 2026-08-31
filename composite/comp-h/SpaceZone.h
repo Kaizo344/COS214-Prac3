@@ -10,7 +10,7 @@
 class SpaceZone : public ThemeParkZone
 {
 public:
-    SpaceZone();
+    SpaceZone() = default;
     ~SpaceZone() override = default;
 
     void add(ThemeParkElement* element) override;

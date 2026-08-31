@@ -20,6 +20,7 @@ protected:
     std::vector<ThemeParkElement*> children;
 
 public:
+    ThemeParkZone();
     virtual ~ThemeParkZone() = default;
 
     /** @brief Adds a ThemeParkElement to this zone. */

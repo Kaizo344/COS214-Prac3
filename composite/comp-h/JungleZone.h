@@ -10,7 +10,7 @@
 class JungleZone : public ThemeParkZone
 {
 public:
-    JungleZone();
+    JungleZone() = default;
     ~JungleZone() override = default;
 
     void add(ThemeParkElement* element) override;

@@ -43,9 +43,9 @@ void ThemeParkZone::open()
 {
     status = true;
 
-    for (int i = 0; i < children.size(); i++)
+    for (ThemeParkElement* child : children)
     {
-        children[i]->open();
+        child->open();
     }
 
     notify();
@@ -55,9 +55,9 @@ void ThemeParkZone::close()
 {
     status = false;
 
-    for (int i = 0; i < children.size(); i++)
+    for (ThemeParkElement* child : children)
     {
-        children[i]->close();
+        child->close();
     }
 
     notify();
@@ -74,9 +74,9 @@ void ThemeParkZone::reportStatus()
 
     cout << "Capacity: " << capacity << endl;
 
-    for (int i = 0; i < children.size(); i++)
+    for (ThemeParkElement* child : children)
     {
-        children[i]->reportStatus();
+        child->reportStatus();
     }
 }
 

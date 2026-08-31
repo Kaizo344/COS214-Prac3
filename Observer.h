@@ -20,6 +20,7 @@ class Observer
 	public: 
 		virtual void update(string aS, int i) = 0;
 		Observer() {};
+		virtual ~Observer() = default;
 };
 
 #endif

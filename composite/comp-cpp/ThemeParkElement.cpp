@@ -17,9 +17,7 @@
 #include <algorithm>
 #include <vector>
 
-ThemeParkElement::~ThemeParkElement()
-{
-}
+// ThemeParkElement::~ThemeParkElement() is defaulted in header
 
 void ThemeParkElement::attach(Observer* observer)
 {
@@ -38,8 +36,8 @@ void ThemeParkElement::dettach(Observer* observer)
 
 void ThemeParkElement::notify()
 {
-    for (int i = 0; i < observers.size(); i++)
+    for (Observer* observer : observers)
     {
-        observers[i]->update("observer Updated",1);
+        observer->update("observer Updated", 1);
     }
 }
