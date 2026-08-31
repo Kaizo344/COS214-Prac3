@@ -14,9 +14,12 @@ class Observer;
 
 class Observer
 {
-	protected: CLI* centre;
+	protected: 
+		CLI* centre;
 
-	public: virtual void update(string aS, int i) = 0;
+	public: 
+		virtual void update(string aS, int i) = 0;
+		Observer() {};
 };
 
 #endif
