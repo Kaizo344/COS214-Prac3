@@ -15,7 +15,7 @@ class RideMaintainence
 {
 	public: SecurityObserver* _unnamed_SecurityObserver_;
 
-	public: void update(State* aS);
+	public: void update(string* aS);
 };
 
 #endif

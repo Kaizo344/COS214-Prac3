@@ -6,7 +6,7 @@ using namespace std;
 #include "State.h"
 #include "Observer.h"
 
-void SecurityObserver::update(State* aS) {
+void SecurityObserver::update(string* aS) {
 	throw "Not yet implemented";
 }
 

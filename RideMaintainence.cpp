@@ -5,7 +5,7 @@ using namespace std;
 #include "SecurityObserver.h"
 #include "State.h"
 
-void RideMaintainence::update(State* aS) {
+void RideMaintainence::update(string* aS) {
 	throw "Not yet implemented";
 }
 

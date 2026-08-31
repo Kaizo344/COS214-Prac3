@@ -1,4 +1,5 @@
 #include <exception>
+#include <string>
 using namespace std;
 
 #ifndef __Observer_h__
@@ -7,17 +8,18 @@ using namespace std;
 // #include "State.h"
 // #include "CLI.h"
 
-class State;
 class CLI;
 class Observer;
 
-__abstract class Observer
+class Observer
 {
-	private: State* _currentState;
-	public: CLI* _unnamed_CLI_;
-	public: State* _unnamed_State_;
+	private: string* _currentState;
+	public: 
+		CLI* _unnamed_CLI_;
+		string* _unnamed_State_;
 
-	public: virtual void update(State* aS) = 0;
+	public: 
+		virtual void update(string* notification) = 0;
 };
 
 #endif

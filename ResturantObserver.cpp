@@ -5,7 +5,7 @@ using namespace std;
 #include "State.h"
 #include "Observer.h"
 
-void ResturantObserver::update(State* aS) {
+void ResturantObserver::update(string* aS) {
 	throw "Not yet implemented";
 }
 
