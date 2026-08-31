@@ -21,3 +21,18 @@ int GiftShop::getCapacity() {
 	throw "Not yet implemented";
 }
 
+GiftShop::GiftShop(string aBoolean) {
+}
+
+int GiftShop::incCapacity() {
+	throw "Not yet implemented";
+}
+
+int GiftShop::decCapacity() {
+	throw "Not yet implemented";
+}
+
+bool GiftShop::setStatus() {
+	throw "Not yet implemented";
+}
+

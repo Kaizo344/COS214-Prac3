@@ -20,3 +20,18 @@ int KidsRIde::getCapacity() {
 	throw "Not yet implemented";
 }
 
+KidsRIde::KidsRIde(string aBoolean) {
+}
+
+int KidsRIde::incCapacity() {
+	throw "Not yet implemented";
+}
+
+int KidsRIde::decCapacity() {
+	throw "Not yet implemented";
+}
+
+bool KidsRIde::setStatus() {
+	throw "Not yet implemented";
+}
+

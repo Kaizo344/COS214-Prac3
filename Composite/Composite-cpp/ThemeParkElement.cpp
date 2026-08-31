@@ -3,16 +3,12 @@
 using namespace std;
 
 #include "ThemeParkElement.h"
-#include "State.h"
 #include "Observer.h"
 #include "ThemeParkZone.h"
 #include "CLI.h"
+#include "State.h"
 
 void ThemeParkElement::notify() {
-	throw "Not yet implemented";
-}
-
-void ThemeParkElement::update(State aState) {
 	throw "Not yet implemented";
 }
 
@@ -21,10 +17,6 @@ void ThemeParkElement::dettach(Observer* aObserver) {
 }
 
 void ThemeParkElement::attach(Observer* aObserver) {
-	throw "Not yet implemented";
-}
-
-State* ThemeParkElement::getState() {
 	throw "Not yet implemented";
 }
 
@@ -41,6 +33,18 @@ void ThemeParkElement::close() {
 }
 
 int ThemeParkElement::getCapacity() {
+	throw "Not yet implemented";
+}
+
+int ThemeParkElement::incCapacity() {
+	throw "Not yet implemented";
+}
+
+int ThemeParkElement::decCapacity() {
+	throw "Not yet implemented";
+}
+
+bool ThemeParkElement::setStatus() {
 	throw "Not yet implemented";
 }
 

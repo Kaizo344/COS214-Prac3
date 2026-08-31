@@ -11,6 +11,8 @@ class Resturant;
 
 class Resturant: public ThemeParkElement
 {
+	private: Status _boolean;
+	private: capacity _int_41;
 
 	public: void reportStatus();
 
@@ -19,6 +21,14 @@ class Resturant: public ThemeParkElement
 	public: void close();
 
 	public: int getCapacity();
+
+	public: Resturant(string aBoolean);
+
+	public: int incCapacity();
+
+	public: int decCapacity();
+
+	public: bool setStatus();
 };
 
 #endif

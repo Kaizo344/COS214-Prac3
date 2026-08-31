@@ -13,6 +13,8 @@ class WaterRide;
 
 class WaterRide: public ThemeParkObject, public ThemeParkElement
 {
+	private: Status _boolean;
+	private: capacity _int_30;
 
 	public: void reportStatus();
 
@@ -21,6 +23,14 @@ class WaterRide: public ThemeParkObject, public ThemeParkElement
 	public: void close();
 
 	public: int getCapacity();
+
+	public: WaterRide(string aBoolean);
+
+	public: int incCapacity();
+
+	public: int decCapacity();
+
+	public: bool setStatus();
 };
 
 #endif

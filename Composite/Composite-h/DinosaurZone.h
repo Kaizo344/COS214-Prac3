@@ -19,6 +19,12 @@ class DinosaurZone: public ThemeParkZone
 	public: void close();
 
 	public: int getCapacity();
+
+	public: bool setStatus();
+
+	public: virtual int incCapacity();
+
+	public: virtual int decCapacity();
 };
 
 #endif

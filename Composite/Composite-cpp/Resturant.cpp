@@ -20,3 +20,18 @@ int Resturant::getCapacity() {
 	throw "Not yet implemented";
 }
 
+Resturant::Resturant(string aBoolean) {
+}
+
+int Resturant::incCapacity() {
+	throw "Not yet implemented";
+}
+
+int Resturant::decCapacity() {
+	throw "Not yet implemented";
+}
+
+bool Resturant::setStatus() {
+	throw "Not yet implemented";
+}
+

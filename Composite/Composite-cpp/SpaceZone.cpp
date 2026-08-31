@@ -20,3 +20,15 @@ int SpaceZone::getCapacity() {
 	throw "Not yet implemented";
 }
 
+bool SpaceZone::setStatus() {
+	throw "Not yet implemented";
+}
+
+int SpaceZone::incCapacity() {
+	throw "Not yet implemented";
+}
+
+int SpaceZone::decCapacity() {
+	throw "Not yet implemented";
+}
+

@@ -11,6 +11,8 @@ class KidsRIde;
 
 class KidsRIde: public ThemeParkElement
 {
+	private: capacity _int_36;
+	private: Status _boolean;
 
 	public: void reportStatus();
 
@@ -19,6 +21,14 @@ class KidsRIde: public ThemeParkElement
 	public: void close();
 
 	public: int getCapacity();
+
+	public: KidsRIde(string aBoolean);
+
+	public: int incCapacity();
+
+	public: int decCapacity();
+
+	public: bool setStatus();
 };
 
 #endif

@@ -13,6 +13,8 @@ class GiftShop;
 
 class GiftShop: public ThemeParkObject, public ThemeParkElement
 {
+	private: Status _boolean;
+	private: capacity _int_24;
 
 	public: void reportStatus();
 
@@ -21,6 +23,14 @@ class GiftShop: public ThemeParkObject, public ThemeParkElement
 	public: void close();
 
 	public: int getCapacity();
+
+	public: GiftShop(string aBoolean);
+
+	public: int incCapacity();
+
+	public: int decCapacity();
+
+	public: bool setStatus();
 };
 
 #endif

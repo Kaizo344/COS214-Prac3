@@ -21,3 +21,18 @@ int AdultRolercoaster::getCapacity() {
 	throw "Not yet implemented";
 }
 
+AdultRolercoaster::AdultRolercoaster(string aBoolean) {
+}
+
+int AdultRolercoaster::incCapacity() {
+	throw "Not yet implemented";
+}
+
+int AdultRolercoaster::decCapacity() {
+	throw "Not yet implemented";
+}
+
+bool AdultRolercoaster::setStatus() {
+	throw "Not yet implemented";
+}
+

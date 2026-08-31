@@ -13,6 +13,8 @@ class AdultRolercoaster;
 
 class AdultRolercoaster: public ThemeParkObject, public ThemeParkElement
 {
+	private: Status _boolean;
+	private: capacity _int_1;
 
 	public: void reportStatus();
 
@@ -21,6 +23,14 @@ class AdultRolercoaster: public ThemeParkObject, public ThemeParkElement
 	public: void close();
 
 	public: int getCapacity();
+
+	public: AdultRolercoaster(string aBoolean);
+
+	public: int incCapacity();
+
+	public: int decCapacity();
+
+	public: bool setStatus();
 };
 
 #endif

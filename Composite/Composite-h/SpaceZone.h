@@ -19,6 +19,12 @@ class SpaceZone: public ThemeParkZone
 	public: void open();
 
 	public: int getCapacity();
+
+	public: bool setStatus();
+
+	public: virtual int incCapacity();
+
+	public: virtual int decCapacity();
 };
 
 #endif

@@ -20,3 +20,15 @@ int DinosaurZone::getCapacity() {
 	throw "Not yet implemented";
 }
 
+bool DinosaurZone::setStatus() {
+	throw "Not yet implemented";
+}
+
+int DinosaurZone::incCapacity() {
+	throw "Not yet implemented";
+}
+
+int DinosaurZone::decCapacity() {
+	throw "Not yet implemented";
+}
+

@@ -20,3 +20,15 @@ int JungleZone::getCapacity() {
 	throw "Not yet implemented";
 }
 
+bool JungleZone::setStatus() {
+	throw "Not yet implemented";
+}
+
+int JungleZone::incCapacity() {
+	throw "Not yet implemented";
+}
+
+int JungleZone::decCapacity() {
+	throw "Not yet implemented";
+}
+
