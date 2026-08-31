@@ -10,11 +10,15 @@ using namespace std;
 
 #include "Observer.h"
 
-class RideObserver : Observer
+class RideObserver : public Observer
 {
 	public:
 
-	public: void update(string aS, int i);
+	public: 
+		void update(string aS, int i);
+		RideObserver(CLI* centre) {
+			this->centre = centre;
+		}
 };
 
 #endif

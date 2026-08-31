@@ -14,7 +14,12 @@ class ResturantObserver;
 class ResturantObserver: public Observer
 {
 
-	public: void update(string aS, int i);
+	public: 
+		void update(string aS, int i);
+
+		ResturantObserver(CLI* centre) {
+			this->centre = centre;
+		}
 };
 
 #endif

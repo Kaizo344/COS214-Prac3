@@ -13,7 +13,12 @@ class GiftshopObserver: public Observer
 {
 	public:
 
-	public: void update(string aS, int i);
+	public: 
+		void update(string aS, int i);
+
+		GiftshopObserver(CLI* centre) {
+			this->centre = centre;
+		}
 };
 
 #endif
