@@ -14,7 +14,7 @@ class RideObserver : Observer
 {
 	public:
 
-	public: void update(string* aS);
+	public: void update(string aS, int i);
 };
 
 #endif

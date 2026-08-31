@@ -14,7 +14,7 @@ class ResturantObserver;
 class ResturantObserver: public Observer
 {
 
-	public: void update(State* aS);
+	public: void update(string aS, int i);
 };
 
 #endif
