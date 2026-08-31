@@ -13,3 +13,47 @@
  */
 
 #include "../comp-h/SpaceZone.h"
+void SpaceZone::add(ThemeParkElement* element)
+{
+    ThemeParkZone::add(element);
+}
+
+void SpaceZone::remove(ThemeParkElement* element)
+{
+    ThemeParkZone::remove(element);
+}
+
+void SpaceZone::open()
+{
+    ThemeParkZone::open();
+}
+
+void SpaceZone::close()
+{
+    ThemeParkZone::close();
+}
+
+void SpaceZone::reportStatus()
+{
+    ThemeParkZone::reportStatus();
+}
+
+int SpaceZone::getCapacity()
+{
+    return ThemeParkZone::getCapacity();
+}
+
+void SpaceZone::incCapacity()
+{
+    ThemeParkZone::incCapacity();
+}
+
+void SpaceZone::decCapacity()
+{
+    ThemeParkZone::decCapacity();
+}
+
+bool SpaceZone::setStatus()
+{
+    return ThemeParkZone::setStatus();
+}

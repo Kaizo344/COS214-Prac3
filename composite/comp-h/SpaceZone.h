@@ -19,8 +19,8 @@ public:
     void close() override;
     void reportStatus() override;
     int getCapacity() override;
-    int incCapacity() override;
-    int decCapacity() override;
+    void incCapacity() override;
+    void decCapacity() override;
     bool setStatus() override;
 };
 

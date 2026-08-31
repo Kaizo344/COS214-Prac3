@@ -13,3 +13,47 @@
  */
 
 #include "../comp-h/DinoZone.h"
+void DinoZone::add(ThemeParkElement* element)
+{
+    ThemeParkZone::add(element);
+}
+
+void DinoZone::remove(ThemeParkElement* element)
+{
+    ThemeParkZone::remove(element);
+}
+
+void DinoZone::open()
+{
+    ThemeParkZone::open();
+}
+
+void DinoZone::close()
+{
+    ThemeParkZone::close();
+}
+
+void DinoZone::reportStatus()
+{
+    ThemeParkZone::reportStatus();
+}
+
+int DinoZone::getCapacity()
+{
+    return ThemeParkZone::getCapacity();
+}
+
+void DinoZone::incCapacity()
+{
+    ThemeParkZone::incCapacity();
+}
+
+void DinoZone::decCapacity()
+{
+    ThemeParkZone::decCapacity();
+}
+
+bool DinoZone::setStatus()
+{
+    return ThemeParkZone::setStatus();
+}

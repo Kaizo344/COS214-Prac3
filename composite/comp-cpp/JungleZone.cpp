@@ -13,3 +13,47 @@
  */
 
 #include "../comp-h/JungleZone.h"
+void JungleZone::add(ThemeParkElement* element)
+{
+    ThemeParkZone::add(element);
+}
+
+void JungleZone::remove(ThemeParkElement* element)
+{
+    ThemeParkZone::remove(element);
+}
+
+void JungleZone::open()
+{
+    ThemeParkZone::open();
+}
+
+void JungleZone::close()
+{
+    ThemeParkZone::close();
+}
+
+void JungleZone::reportStatus()
+{
+    ThemeParkZone::reportStatus();
+}
+
+int JungleZone::getCapacity()
+{
+    return ThemeParkZone::getCapacity();
+}
+
+void JungleZone::incCapacity()
+{
+    ThemeParkZone::incCapacity();
+}
+
+void JungleZone::decCapacity()
+{
+    ThemeParkZone::decCapacity();
+}
+
+bool JungleZone::setStatus()
+{
+    return ThemeParkZone::setStatus();
+}

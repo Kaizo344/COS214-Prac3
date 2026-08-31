@@ -41,10 +41,10 @@ public:
     int getCapacity() override = 0;
 
     /** @brief Increments the capacity of the zone. */
-    int incCapacity() override = 0;
+    void incCapacity() override = 0;
 
     /** @brief Decrements the capacity of the zone. */
-    int decCapacity() override = 0;
+    void decCapacity() override = 0;
 
     /** @brief Sets/toggles the status of the zone. */
     bool setStatus() override = 0;
